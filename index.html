@@ -20840,6 +20840,616 @@ input[type="range"]::-moz-range-thumb {
   #v22Menu .modal-card { width: min(100%, 96vw) !important; padding: 14px !important; }
   .quick-button { height: 40px !important; padding: 0 8px !important; }
 }
+
+/* ── Ultra-Compact / 400×400 Canvas Mode ──────────────────────────────────
+   Keeps ~60% of the center viewport open while keeping every control,
+   resource count, weapon slot, and modal cleanly usable and scrollable. */
+@media (max-width: 480px), (max-height: 500px) {
+  /* Hide secondary decorative/redundant floating chips (all data remains in Game Menu) */
+  .v21-stage-mark,
+  .v21-stage-link,
+  .controls-hint,
+  .terrain-hud,
+  .location-hud,
+  .level-hud,
+  #v22GoldBadge,
+  #v22Time,
+  #v22CrateHUD,
+  #v31ModeHud,
+  #v40AtlasInfo,
+  #v37Nearby {
+    display: none !important;
+  }
+
+  /* Row 1: Topbar (y: 4..36) — Brand + Home + Menu on one clean line */
+  .topbar {
+    top: 4px !important;
+    left: 4px !important;
+    right: 4px !important;
+    gap: 4px !important;
+    align-items: center !important;
+  }
+  .identity {
+    padding: 3px 6px !important;
+    gap: 6px !important;
+    min-height: 32px !important;
+  }
+  .brand-icon {
+    width: 24px !important;
+    height: 24px !important;
+  }
+  .brand-icon .px-ui-icon, .brand-icon .ilm-pixel {
+    width: 18px !important;
+    height: 18px !important;
+  }
+  .brand-text strong {
+    font-size: 10px !important;
+    letter-spacing: 0.04em !important;
+  }
+  .brand-text #netBadge {
+    font-size: 6px !important;
+  }
+  .brand-text #netBadge i {
+    width: 5px !important;
+    height: 5px !important;
+  }
+  #v22MenuButton, .quick-button {
+    height: 32px !important;
+    padding: 0 6px !important;
+    gap: 4px !important;
+    font-size: 7px !important;
+  }
+  #v22MenuButton kbd, .quick-button kbd {
+    display: none !important;
+  }
+  #v22MenuButton .px-ui-icon, .quick-button .px-ui-icon, .quick-button .ilm-pixel {
+    width: 14px !important;
+    height: 14px !important;
+  }
+  .quick-actions {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    max-width: calc(100vw - 120px) !important;
+    scrollbar-width: none;
+  }
+  .quick-actions::-webkit-scrollbar {
+    display: none !important;
+  }
+  #v31ReturnHome {
+    position: fixed !important;
+    top: 4px !important;
+    left: auto !important;
+    right: 112px !important;
+    transform: none !important;
+    height: 32px !important;
+    padding: 0 6px !important;
+    gap: 4px !important;
+    font-size: 7px !important;
+    white-space: nowrap !important;
+    z-index: 16 !important;
+  }
+  #v31ReturnHome .px-ui-icon {
+    width: 13px !important;
+    height: 13px !important;
+  }
+
+  /* Row 2: Compact Hero Vitals (left) & Vehicles Dock (right) (y: 40..68) */
+  .frontier-status, #frontierHealthHud {
+    top: 42px !important;
+    left: 4px !important;
+    width: min(142px, calc(100vw - 150px)) !important;
+    max-width: 148px !important;
+    padding: 4px 6px !important;
+    gap: 2px !important;
+  }
+  #frontierHealthHud .stat-line {
+    font-size: 7px !important;
+    gap: 3px !important;
+  }
+  #frontierHealthHud .stat-line .px-ui-icon, #frontierHealthHud .stat-line .ilm-pixel {
+    width: 12px !important;
+    height: 12px !important;
+    margin-right: 1px !important;
+  }
+  #frontierHealthHud .hp-track {
+    height: 8px !important;
+    margin-top: 2px !important;
+  }
+  #frontierHealthHud .frontier-minor {
+    display: none !important;
+  }
+  #v37Dock {
+    top: 42px !important;
+    right: 4px !important;
+    bottom: auto !important;
+    left: auto !important;
+    width: auto !important;
+    max-width: calc(100vw - 154px) !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 3px !important;
+    gap: 3px !important;
+  }
+  #v37Dock::-webkit-scrollbar {
+    display: none !important;
+  }
+  #v37Open, #v37Interact {
+    flex: 0 0 auto !important;
+    padding: 4px 6px !important;
+    font-size: 7px !important;
+    gap: 3px !important;
+    white-space: nowrap !important;
+    height: 24px !important;
+  }
+  #v37Open kbd {
+    display: none !important;
+  }
+  #v37Open .px-ui-icon {
+    width: 12px !important;
+    height: 12px !important;
+  }
+  #v26FPS {
+    top: 98px !important;
+    right: 4px !important;
+    left: auto !important;
+    padding: 2px 5px !important;
+    font-size: 7px !important;
+    z-index: 6 !important;
+    pointer-events: none !important;
+  }
+  #v11RaidHud {
+    top: 102px !important;
+    left: 4px !important;
+    right: 4px !important;
+    max-width: calc(100vw - 8px) !important;
+    padding: 4px 7px !important;
+    font-size: 7px !important;
+  }
+
+  /* Row 3: Slim single-line scrollable Resource Strip (y: 74..96) */
+  .resource-hud {
+    top: 74px !important;
+    left: 4px !important;
+    right: 4px !important;
+    width: calc(100vw - 8px) !important;
+    max-width: none !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    padding: 2px 3px !important;
+    gap: 3px !important;
+    pointer-events: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .resource-hud::-webkit-scrollbar {
+    display: none !important;
+  }
+  .resource {
+    flex: 0 0 auto !important;
+    min-width: 0 !important;
+    padding: 1px 5px 1px 2px !important;
+    gap: 4px !important;
+    align-items: center !important;
+  }
+  .res-icon {
+    width: 18px !important;
+    height: 18px !important;
+  }
+  .res-icon .ilm-pixel, .res-icon .px-ui-icon {
+    width: 14px !important;
+    height: 14px !important;
+  }
+  .res-label {
+    display: none !important;
+  }
+  .resource strong {
+    font-size: 9px !important;
+    margin-left: 0 !important;
+  }
+
+  /* Status notices / capture / interaction cleanly clear the center viewport */
+  .notice {
+    top: 102px !important;
+    max-width: calc(100vw - 12px) !important;
+    padding: 4px 8px !important;
+    font-size: 8px !important;
+  }
+  .capture-hud {
+    top: 102px !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    width: min(210px, calc(100vw - 16px)) !important;
+    padding: 4px 7px !important;
+    font-size: 8px !important;
+  }
+  .test-chip {
+    top: 102px !important;
+    left: 4px !important;
+    right: auto !important;
+    font-size: 7px !important;
+    padding: 2px 5px !important;
+  }
+  .interaction {
+    bottom: 50px !important;
+    min-width: 0 !important;
+    max-width: calc(100vw - 16px) !important;
+    padding: 4px 8px !important;
+  }
+  .interaction strong { font-size: 8px !important; }
+  .interaction span { font-size: 13px !important; }
+
+  /* Bottom Dock: Weapon Hotbar (y: 352..396) */
+  .weapon-bar, .weapon-bar.v25-bar {
+    bottom: 4px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    max-width: calc(100vw - 8px) !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    flex-wrap: nowrap !important;
+    padding: 3px !important;
+    gap: 3px !important;
+    scrollbar-width: none;
+  }
+  .weapon-bar::-webkit-scrollbar {
+    display: none !important;
+  }
+  .weapon-bar button, .weapon-bar.v25-bar .v25-bar-slot {
+    flex: 0 0 auto !important;
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    padding: 2px !important;
+  }
+  .weapon-bar button .ilm-pixel, .weapon-bar button .px-ui-icon {
+    width: 20px !important;
+    height: 20px !important;
+  }
+  .weapon-bar button small {
+    display: none !important;
+  }
+  .v25-hotkey {
+    font-size: 6px !important;
+    top: 1px !important;
+    left: 2px !important;
+  }
+  .v25-item-count {
+    font-size: 7px !important;
+    padding: 0 2px !important;
+    bottom: 1px !important;
+    right: 1px !important;
+  }
+  .v25-durability {
+    height: 3px !important;
+  }
+
+  /* Fallback Frontier Action buttons if not inside v22 menu */
+  .frontier-actions {
+    top: auto !important;
+    bottom: 48px !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    max-width: calc(100vw - 8px) !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    gap: 3px !important;
+  }
+  .frontier-actions button {
+    padding: 4px 6px !important;
+    font-size: 7px !important;
+    white-space: nowrap !important;
+  }
+
+  /* Troop orders & placement bars */
+  .orders-hud {
+    bottom: 48px !important;
+    max-width: calc(100vw - 8px) !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    padding: 3px !important;
+    gap: 3px !important;
+  }
+  .orders-hud .selected-label {
+    font-size: 7px !important;
+    padding: 0 4px !important;
+  }
+  .orders-hud button {
+    padding: 4px 6px !important;
+    font-size: 7px !important;
+  }
+  .placement-hud {
+    bottom: 4px !important;
+    left: 4px !important;
+    right: 4px !important;
+    width: auto !important;
+    max-width: none !important;
+    max-height: 112px !important;
+    overflow-y: auto !important;
+    padding: 5px 7px !important;
+    gap: 4px !important;
+  }
+  .placement-copy strong { font-size: 8px !important; }
+  .placement-copy span { font-size: 13px !important; }
+  .placement-actions { gap: 4px !important; flex-wrap: wrap !important; }
+  .placement-actions button { padding: 4px 7px !important; font-size: 8px !important; }
+
+  /* Compact Touch Controls above weapon bar */
+  .touch-controls {
+    left: 6px !important;
+    right: 6px !important;
+    bottom: 48px !important;
+  }
+  #joystick {
+    width: 68px !important;
+    height: 68px !important;
+  }
+  #stick {
+    width: 28px !important;
+    height: 28px !important;
+    left: calc(50% - 14px) !important;
+    top: calc(50% - 14px) !important;
+  }
+  .punch-button {
+    width: 54px !important;
+    height: 54px !important;
+    font-size: 8px !important;
+  }
+
+  /* Arena HUD compact mode */
+  #v31ArenaHud {
+    top: 4px !important;
+    left: 4px !important;
+    right: 4px !important;
+    width: calc(100vw - 8px) !important;
+    max-height: 108px !important;
+    overflow-y: auto !important;
+    padding: 5px 7px !important;
+  }
+  .v31-arena-kicker, .v31-arena-time { font-size: 9px !important; }
+  .v31-arena-info, .v31-arena-player-list, .v31-arena-hint { font-size: 7px !important; }
+  .v31-arena-hint { display: none !important; }
+  .v31-arena-exit {
+    position: static !important;
+    margin-top: 4px !important;
+    padding: 3px 7px !important;
+    font-size: 7px !important;
+  }
+  #v31ArenaBanner {
+    font-size: 14px !important;
+    padding: 6px 10px !important;
+    max-width: calc(100vw - 16px) !important;
+  }
+
+  /* Home screen scrollable & cleanly packed inside 400×400 */
+  #v31Home {
+    display: block !important;
+    overflow-y: auto !important;
+    padding: 6px !important;
+    align-items: flex-start !important;
+  }
+  #v31Home .v31-home-content {
+    padding: 10px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+  }
+  #v31Home .v31-home-brand {
+    margin-bottom: 6px !important;
+    gap: 7px !important;
+  }
+  #v31Home .v31-brand-emblem {
+    width: 30px !important;
+    height: 30px !important;
+    padding: 2px !important;
+  }
+  #v31Home .v31-home-brand strong { font-size: 14px !important; }
+  #v31Home .v31-home-brand small { font-size: 6px !important; }
+  #v31Home .v31-kicker { font-size: 7px !important; }
+  #v31Home .v31-home-title {
+    font-size: 18px !important;
+    margin: 3px 0 5px !important;
+  }
+  #v31Home .v31-home-intro {
+    font-size: 13px !important;
+    line-height: 1.25 !important;
+    margin: 0 0 8px !important;
+  }
+  #v31Home .v31-realm-grid {
+    grid-template-columns: 1fr !important;
+    gap: 6px !important;
+  }
+  #v31Home .v31-world-card {
+    min-height: 0 !important;
+    padding: 8px 9px !important;
+    display: grid !important;
+    grid-template-columns: 36px 1fr !important;
+    column-gap: 8px !important;
+    row-gap: 2px !important;
+    align-items: center !important;
+  }
+  #v31Home .v31-world-card .v31-card-icon {
+    grid-row: 1 / span 4 !important;
+    grid-column: 1 !important;
+    width: 36px !important;
+    height: 36px !important;
+    margin: 0 !important;
+  }
+  #v31Home .v31-world-card .v31-card-icon img {
+    width: 26px !important;
+    height: 26px !important;
+  }
+  #v31Home .v31-card-kicker,
+  #v31Home .v31-world-card h2,
+  #v31Home .v31-world-card p,
+  #v31Home .v31-card-action {
+    grid-column: 2 !important;
+    margin: 0 !important;
+  }
+  #v31Home .v31-card-kicker { font-size: 6px !important; }
+  #v31Home .v31-world-card h2 { font-size: 12px !important; }
+  #v31Home .v31-world-card p { font-size: 13px !important; line-height: 1.15 !important; }
+  #v31Home .v31-card-action { font-size: 7px !important; margin-top: 2px !important; }
+  #v31Home .v31-arena-card {
+    margin-top: 6px !important;
+    padding: 8px 9px !important;
+    gap: 8px !important;
+    flex-wrap: wrap !important;
+  }
+  #v31Home .v31-arena-card .v31-card-icon {
+    width: 34px !important;
+    height: 34px !important;
+  }
+  #v31Home .v31-arena-card .v31-card-icon img {
+    width: 24px !important;
+    height: 24px !important;
+  }
+  #v31Home .v31-arena-card strong { font-size: 10px !important; }
+  #v31Home .v31-arena-card small { font-size: 13px !important; line-height: 1.15 !important; }
+  #v31Home .v31-arena-cta { font-size: 8px !important; padding: 5px 8px !important; }
+  #v31Home .v31-home-footer {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 6px !important;
+    margin-top: 8px !important;
+    padding: 8px !important;
+  }
+  #v31Home .v31-home-footer label {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 3px !important;
+    font-size: 7px !important;
+  }
+  #v31Home .v31-home-footer input,
+  #v31Home .v31-home-footer button {
+    width: 100% !important;
+    min-height: 32px !important;
+    font-size: 9px !important;
+    padding: 5px 8px !important;
+    margin-top: 2px !important;
+  }
+  #v31Home .v31-home-footer > div {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+  }
+  #v31Home .v31-home-message { font-size: 7px !important; }
+  #v31HelpPanel { font-size: 14px !important; padding: 8px !important; }
+
+  /* All Modals, Game Menu, Map & Crafting fit cleanly inside 400×400 */
+  .overlay, #v33Roadmap {
+    padding: 4px !important;
+    align-items: flex-start !important;
+    overflow: auto !important;
+  }
+  .modal-card,
+  #v22Menu .modal-card,
+  #v33Roadmap .v33-roadmap-panel,
+  #ilmCodexCard,
+  #ilmOps .modal-card,
+  #ilmDesk .modal-card,
+  #ilmLife .modal-card,
+  #ilmRanks .modal-card,
+  #ilmTrials .modal-card,
+  #v37Overlay .modal-card {
+    width: 100% !important;
+    max-width: calc(100vw - 8px) !important;
+    max-height: calc(100dvh - 8px) !important;
+    padding: 9px !important;
+    overflow: auto !important;
+  }
+  .modal-head { gap: 6px !important; }
+  .modal-card h1 { font-size: 13px !important; line-height: 1.2 !important; }
+  .modal-card h2 { font-size: 10px !important; margin: 10px 0 5px !important; }
+  .eyebrow { font-size: 6px !important; margin-bottom: 2px !important; }
+  .modal-copy, .tiny, .modal-card p, .modal-card small {
+    font-size: 14px !important;
+    line-height: 1.25 !important;
+    margin: 5px 0 !important;
+  }
+  .close, #v33RoadmapClose {
+    width: 28px !important;
+    height: 28px !important;
+  }
+  .v22-menu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 5px !important;
+    margin-top: 8px !important;
+  }
+  .v22-menu-entry {
+    padding: 6px 6px !important;
+    gap: 5px !important;
+    font-size: 7px !important;
+    min-width: 0 !important;
+    overflow-wrap: anywhere !important;
+  }
+  .v22-menu-entry .px-ui-icon, .v22-menu-entry .ilm-pixel {
+    width: 14px !important;
+    height: 14px !important;
+  }
+  .f6-tabs, .social-tabs, #ilmDeskTabs, #ilmLifeTabs {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    gap: 4px !important;
+    padding-bottom: 3px !important;
+    scrollbar-width: none;
+  }
+  .f6-tabs button, .social-tabs button, #ilmDeskTabs button, #ilmLifeTabs button {
+    flex: 0 0 auto !important;
+    padding: 5px 7px !important;
+    font-size: 7px !important;
+    gap: 4px !important;
+  }
+  .map-frame {
+    max-height: 215px !important;
+  }
+  #mapCanvas {
+    max-width: 100% !important;
+    max-height: 210px !important;
+  }
+  .map-footer, .map-buttons, .order-grid {
+    gap: 4px !important;
+    flex-wrap: wrap !important;
+  }
+  .map-buttons button, .order-grid button, .primary-button, .secondary-button {
+    padding: 5px 8px !important;
+    font-size: 8px !important;
+  }
+  .v25-inventory {
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    gap: 3px !important;
+    padding: 4px !important;
+  }
+  .v24-grid {
+    gap: 3px !important;
+    padding: 4px !important;
+  }
+  .v25-slot, .v24-slot {
+    min-height: 36px !important;
+  }
+  .v33-roadmap-filters {
+    flex-direction: column !important;
+    gap: 4px !important;
+  }
+  #v33RoadmapList {
+    padding: 6px !important;
+  }
+  input[type="text"], input[type="password"], input[type="number"], input[type="search"],
+  select, textarea {
+    font-size: 14px !important;
+    padding: 4px 6px !important;
+  }
+}
 </style>
 <script id="ilmpire-pixel-art-mount">
 (function(root){
